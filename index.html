@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chhatra Bikram Shah - Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #6b6b6b;
+            --accent: #7c9885;
+            --background: #fafafa;
+            --text: #0d0d0d;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: #e5e5e5;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #6b8e5a);
+            border-radius: 4px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stagger-delay-1 { transition-delay: 0.1s; }
+        .stagger-delay-2 { transition-delay: 0.2s; }
+        .stagger-delay-3 { transition-delay: 0.3s; }
+        .stagger-delay-4 { transition-delay: 0.4s; }
+        
+        .splide__slide img {
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .splide__slide:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particle-container" class="particle-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-display text-2xl font-bold text-gray-900">
+                    CBS
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Home</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">About</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Projects</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Contact</a>
+                </div>
+                <button class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <h1 class="font-display text-5xl lg:text-7xl font-bold mb-6">
+                    <span class="gradient-text">Hello There,</span><br>
+                    <span id="typed-text"></span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    I'm Chhatra Bikram Shah, a dedicated software engineer from Nepal specializing in full-stack development with hands-on experience in AI projects and Quality Assurance.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="projects.html" class="bg-gray-900 text-white px-8 py-4 rounded-lg hover:bg-gray-800 transition-colors font-medium text-center">
+                        View My Work
+                    </a>
+                    <a href="contact.html" class="border-2 border-gray-900 text-gray-900 px-8 py-4 rounded-lg hover:bg-gray-900 hover:text-white transition-colors font-medium text-center">
+                        Let's Talk
+                    </a>
+                </div>
+            </div>
+            <div class="reveal stagger-delay-1">
+                <div class="relative">
+                    <img src="resources/hero-portrait.jpg" alt="Chhatra Bikram Shah" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl">
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-green-400 to-blue-500 rounded-full opacity-20 animate-pulse"></div>
+                    <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full opacity-20 animate-pulse delay-1000"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl font-bold mb-4">My Skills</h2>
+                <p class="text-xl text-gray-600">Technologies I work with daily</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal stagger-delay-1">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="font-semibold text-lg mb-4">Frontend Development</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">React</span>
+                                    <span class="text-sm text-gray-500">95%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="95"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">JavaScript</span>
+                                    <span class="text-sm text-gray-500">90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">Tailwind CSS</span>
+                                    <span class="text-sm text-gray-500">92%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="92"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal stagger-delay-2">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="font-semibold text-lg mb-4">Backend & DevOps</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">Node.js</span>
+                                    <span class="text-sm text-gray-500">88%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="88"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">AWS</span>
+                                    <span class="text-sm text-gray-500">85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">Kubernetes</span>
+                                    <span class="text-sm text-gray-500">82%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="82"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal stagger-delay-3">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="font-semibold text-lg mb-4">AI & Testing</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">Python</span>
+                                    <span class="text-sm text-gray-500">87%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="87"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">TensorFlow</span>
+                                    <span class="text-sm text-gray-500">80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="80"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-medium">QA Automation</span>
+                                    <span class="text-sm text-gray-500">90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Projects -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl font-bold mb-4">Featured Projects</h2>
+                <p class="text-xl text-gray-600">A selection of my recent work</p>
+            </div>
+            
+            <div class="splide reveal stagger-delay-1" id="project-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/i.pinimg.com/6fde631c85cc03c5acb0c3b44e27b08b94fa4ac1.jpg" alt="Routine Management System" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-display text-2xl font-bold mb-3">Routine Management System</h3>
+                                    <p class="text-gray-600 mb-4">Comprehensive scheduling system for Department of Electronics and Computer Engineering at Pulchowk Campus.</p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">React</span>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Node.js</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">MongoDB</span>
+                                    </div>
+                                    <a href="projects.html" class="text-gray-900 font-medium hover:text-gray-600 transition-colors">View Details →</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.xenonstack.com/e8283756bb2601134a57af34af5d56548db956c6.png" alt="Video Event Describer" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-display text-2xl font-bold mb-3">Video Event Describer</h3>
+                                    <p class="text-gray-600 mb-4">AI-powered model that understands video events and generates comprehensive descriptions.</p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Python</span>
+                                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">TensorFlow</span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">OpenCV</span>
+                                    </div>
+                                    <a href="projects.html" class="text-gray-900 font-medium hover:text-gray-600 transition-colors">View Details →</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.gstatic.com/eedca142872b3fc22849e9f89055ef99526a385c.jpg" alt="Kubernetes Architecture" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-display text-2xl font-bold mb-3">Scalable Microservices</h3>
+                                    <p class="text-gray-600 mb-4">Kubernetes-based microservices architecture for scalable and maintainable applications.</p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Kubernetes</span>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Docker</span>
+                                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">AWS</span>
+                                    </div>
+                                    <a href="projects.html" class="text-gray-900 font-medium hover:text-gray-600 transition-colors">View Details →</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/onextstudio.com/9b2000f242d904864b3b153cdca1948c4d6af4a6.jpg" alt="E-commerce Platform" class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-display text-2xl font-bold mb-3">E-commerce Platform</h3>
+                                    <p class="text-gray-600 mb-4">Full-featured e-commerce website offering access to latest gadgets and accessories.</p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">MERN Stack</span>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Stripe</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Redis</span>
+                                    </div>
+                                    <a href="projects.html" class="text-gray-900 font-medium hover:text-gray-600 transition-colors">View Details →</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="reveal">
+                <h2 class="font-display text-4xl font-bold mb-6">Ready to Work Together?</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    I'm always interested in hearing about new projects and opportunities. Let's discuss how I can help bring your ideas to life.
+                </p>
+                <a href="contact.html" class="inline-block bg-white text-gray-900 px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors font-medium">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="reveal">
+                <p class="text-gray-600 font-mono">
+                    © 2025 Chhatra Bikram Shah. Crafted with passion and precision.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+</body>
+</html>

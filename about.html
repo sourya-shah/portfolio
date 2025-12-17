@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Chhatra Bikram Shah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #6b6b6b;
+            --accent: #7c9885;
+            --background: #fafafa;
+            --text: #0d0d0d;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: #e5e5e5;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .skill-chart {
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-display text-2xl font-bold text-gray-900">
+                    <a href="index.html">CBS</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Home</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium active">About</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Projects</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900 font-medium">Contact</a>
+                </div>
+                <button class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h1 class="font-display text-5xl lg:text-6xl font-bold mb-6">
+                        <span class="gradient-text">About Me</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        I'm Chhatra Bikram Shah, a passionate software engineer from Nepal with over 5 years of experience in crafting digital solutions that make a difference.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-gray-100 px-4 py-2 rounded-lg">
+                            <span class="font-semibold">5+ Years</span>
+                            <p class="text-sm text-gray-600">Experience</p>
+                        </div>
+                        <div class="bg-gray-100 px-4 py-2 rounded-lg">
+                            <span class="font-semibold">Nepal</span>
+                            <p class="text-sm text-gray-600">Based In</p>
+                        </div>
+                        <div class="bg-gray-100 px-4 py-2 rounded-lg">
+                            <span class="font-semibold">Full-Stack</span>
+                            <p class="text-sm text-gray-600">Specialization</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal stagger-delay-1">
+                    <img src="resources/avatar.jpg" alt="Chhatra Bikram Shah" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="reveal">
+                <h2 class="font-display text-4xl font-bold mb-8 text-center">My Story</h2>
+                <div class="prose prose-lg max-w-none">
+                    <p class="text-gray-600 mb-6">
+                        My journey into software engineering began with a fascination for how technology could solve real-world problems. Growing up in Nepal, I witnessed firsthand how digital solutions could transform traditional processes and improve people's lives.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        I pursued Computer Engineering at Pulchowk Campus, where I discovered my passion for both front-end development and AI technologies. During my studies, I worked on various projects that combined theoretical knowledge with practical applications, from building routine management systems to developing AI models for video analysis.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        After graduation, I joined Gritfeat Solutions as a Full-Stack Fellow, where I gained invaluable experience in building scalable applications and working with modern cloud technologies. My role involved everything from designing user interfaces to implementing complex backend architectures.
+                    </p>
+                    <p class="text-gray-600">
+                        Today, I continue to push the boundaries of what's possible in web development and AI, always with the goal of creating solutions that are not just technically excellent but also meaningful and impactful.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Visualization -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl font-bold mb-4">Technical Expertise</h2>
+                <p class="text-xl text-gray-600">A comprehensive view of my technical skills</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="reveal stagger-delay-1">
+                    <h3 class="font-display text-2xl font-bold mb-6">Skill Distribution</h3>
+                    <div id="skill-chart" class="skill-chart bg-white rounded-2xl shadow-lg p-6"></div>
+                </div>
+                
+                <div class="reveal stagger-delay-2">
+                    <h3 class="font-display text-2xl font-bold mb-6">Proficiency Levels</h3>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-semibold">Frontend Development</span>
+                                <span class="text-sm text-gray-500">Expert</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-green-400 to-blue-500 h-3 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-semibold">Backend Development</span>
+                                <span class="text-sm text-gray-500">Advanced</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-purple-400 to-pink-500 h-3 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-semibold">AI & Machine Learning</span>
+                                <span class="text-sm text-gray-500">Intermediate</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-yellow-400 to-orange-500 h-3 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-semibold">DevOps & Cloud</span>
+                                <span class="text-sm text-gray-500">Advanced</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-gradient-to-r from-red-400 to-pink-500 h-3 rounded-full" style="width: 83%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Timeline -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl font-bold mb-4">Work Experience</h2>
+                <p class="text-xl text-gray-600">My professional journey</p>
+            </div>
+            
+            <div class="reveal stagger-delay-1">
+                <div class="timeline-item">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold">Full-Stack Web Fellow</h3>
+                                <p class="text-gray-600">Gritfeat Solutions, Kritipur, Kathmandu</p>
+                            </div>
+                            <span class="text-sm text-gray-500 bg-white px-3 py-1 rounded-full">April 2024 - June 2024</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Worked as a Full-Stack Fellow with hands-on experience in building and deploying scalable applications. Proficient in both front-end and back-end development, and skilled in CI/CD, containerization, and cloud infrastructure management.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">AWS</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Docker</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold">Software Test Engineer</h3>
+                                <p class="text-gray-600">Previous Company</p>
+                            </div>
+                            <span class="text-sm text-gray-500 bg-white px-3 py-1 rounded-full">2023 - 2024</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Specialized in UI testing and enhancing user experience. Skilled in maintaining CI/CD pipelines and writing automation tests to ensure seamless software delivery.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Selenium</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Jest</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Jenkins</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">GitLab CI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education -->
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl font-bold mb-4">Education</h2>
+                <p class="text-xl text-gray-600">Academic background</p>
+            </div>
+            
+            <div class="reveal stagger-delay-1">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Bachelor of Engineering in Computer Engineering</h3>
+                            <p class="text-gray-600">Pulchowk Campus, Institute of Engineering, Tribhuvan University</p>
+                        </div>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">2020 - 2024</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Comprehensive education in computer engineering with focus on software development, algorithms, data structures, and emerging technologies. Active participation in various technical projects and competitions.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">Key Courses</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Data Structures & Algorithms</li>
+                                <li>• Software Engineering</li>
+                                <li>• Database Management Systems</li>
+                                <li>• Computer Networks</li>
+                                <li>• Artificial Intelligence</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">Achievements</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• Dean's List Recognition</li>
+                                <li>• Technical Project Excellence</li>
+                                <li>• Active in Coding Communities</li>
+                                <li>• Open Source Contributor</li>
+                                <li>• Hackathon Participant</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="reveal">
+                <h2 class="font-display text-4xl font-bold mb-6">Interested in Working Together?</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    I'm always excited to discuss new projects and opportunities. Let's connect and explore how we can create something amazing together.
+                </p>
+                <a href="contact.html" class="inline-block bg-white text-gray-900 px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors font-medium">
+                    Let's Connect
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="reveal">
+                <p class="text-gray-600 font-mono">
+                    © 2025 Chhatra Bikram Shah. Crafted with passion and precision.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Reveal animations
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+            
+            // Initialize skill chart
+            const skillChart = echarts.init(document.getElementById('skill-chart'));
+            
+            const skillOption = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                series: [{
+                    name: 'Skills',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: '18',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: [
+                        { value: 35, name: 'Frontend', itemStyle: { color: '#7c9885' } },
+                        { value: 30, name: 'Backend', itemStyle: { color: '#6b8e5a' } },
+                        { value: 20, name: 'AI/ML', itemStyle: { color: '#5a7c47' } },
+                        { value: 15, name: 'DevOps', itemStyle: { color: '#4a6b3a' } }
+                    ]
+                }]
+            };
+            
+            skillChart.setOption(skillOption);
+            
+            // Resize chart on window resize
+            window.addEventListener('resize', function() {
+                skillChart.resize();
+            });
+        });
+    </script>
+</body>
+</html>
